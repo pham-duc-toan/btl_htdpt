@@ -1,166 +1,99 @@
-"""
-Script xây dựng CSDL từ bộ ảnh hoa.
 
-Quy trình:
-1. Quét thư mục dataset/flowers/ để tìm tất cả file ảnh
-2. Với mỗi ảnh: đọc -> resize -> trích xuất đặc trưng -> lưu vào SQLite
-3. Hiển thị tiến trình và thống kê
+"""Script build database cho hệ truy hồi ảnh hoa."""
 
-Sử dụng: python build_database.py
-"""
+from __future__ import annotations
 
-import os
-import sys
-import cv2
-import time
+import argparse
 import glob
+import json
+import os
+import time
+
+import cv2
 from tqdm import tqdm
 
+from config import DATASET_DIR, LEGACY_DATASET_DIR, RESULTS_DIR, SUPPORTED_EXTS, ensure_directories
+from database_manager import clear_database, get_total_count, init_database, insert_flower
 from feature_extraction import extract_all_features
-from database_manager import (init_database, insert_flower, get_total_count,
-                               clear_database)
 
 
-# Cấu hình
-DATASET_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                           'dataset', 'flowers')
-TARGET_SIZE = (256, 256)
-SUPPORTED_EXTS = ('*.jpg', '*.jpeg', '*.png', '*.bmp', '*.tiff', '*.webp')
+def resolve_dataset_dir(custom_dir: str | None = None) -> str:
+    if custom_dir:
+        return custom_dir
+    if os.path.isdir(DATASET_DIR) and os.listdir(DATASET_DIR):
+        return DATASET_DIR
+    return LEGACY_DATASET_DIR
 
 
-def get_image_files(dataset_dir):
-    """Tìm tất cả file ảnh trong thư mục dataset."""
-    files = []
+def get_image_files(dataset_dir: str) -> list[str]:
+    files: list[str] = []
     for ext in SUPPORTED_EXTS:
-        files.extend(glob.glob(os.path.join(dataset_dir, '**', ext),
-                               recursive=True))
+        files.extend(glob.glob(os.path.join(dataset_dir, "**", f"*{ext}"), recursive=True))
     return sorted(files)
 
 
-def extract_category_from_path(filepath, dataset_dir):
-    """
-    Trích xuất tên loại hoa từ cấu trúc thư mục.
-    Ví dụ: dataset/flowers/rose/img001.jpg -> 'rose'
-           dataset/flowers/img001.jpg -> 'unknown'
-    """
-    rel_path = os.path.relpath(filepath, dataset_dir)
-    parts = rel_path.split(os.sep)
-    if len(parts) > 1:
-        return parts[0]
-    return 'unknown'
+def extract_category_from_path(filepath: str, dataset_dir: str) -> str:
+    rel = os.path.relpath(filepath, dataset_dir)
+    parts = rel.split(os.sep)
+    return parts[0] if len(parts) > 1 else "unknown"
 
 
-def build_database(dataset_dir=None, rebuild=False):
-    """
-    Xây dựng CSDL từ bộ ảnh hoa.
-    
-    Parameters:
-        dataset_dir: Thư mục chứa ảnh (mặc định: dataset/flowers/)
-        rebuild: True = xóa CSDL cũ và build lại từ đầu
-    """
-    if dataset_dir is None:
-        dataset_dir = DATASET_DIR
-    
-    print("=" * 60)
-    print("   XÂY DỰNG CSDL ẢNH BÔNG HOA")
-    print("=" * 60)
-    print(f"\nThư mục ảnh: {dataset_dir}")
-    
-    # Tìm file ảnh
+def build_database(dataset_dir: str | None = None, rebuild: bool = False) -> dict:
+    ensure_directories()
+    dataset_dir = resolve_dataset_dir(dataset_dir)
     image_files = get_image_files(dataset_dir)
-    total_files = len(image_files)
-    
-    if total_files == 0:
-        print(f"\n[LỖI] Không tìm thấy ảnh trong thư mục: {dataset_dir}")
-        print("Hãy đặt ảnh vào thư mục dataset/flowers/")
-        print("  Cấu trúc gợi ý:")
-        print("  dataset/flowers/")
-        print("  ├── rose/")
-        print("  │   ├── img001.jpg")
-        print("  │   └── img002.jpg")
-        print("  ├── daisy/")
-        print("  │   ├── img003.jpg")
-        print("  │   └── img004.jpg")
-        print("  └── ... (hoặc đặt ngang hàng)")
-        return
-    
-    print(f"Tìm thấy: {total_files} ảnh")
-    
-    # Khởi tạo CSDL
+    if not image_files:
+        raise FileNotFoundError("Không tìm thấy ảnh. Hãy đặt ảnh vào dataset/flowers/ hoặc flowers/")
+
     init_database()
-    
     if rebuild:
         clear_database()
-        print("[DB] Đã xóa dữ liệu cũ.")
-    
-    # Xử lý từng ảnh
+
     success = 0
-    errors = 0
-    start_time = time.time()
-    
-    print(f"\nBắt đầu trích xuất đặc trưng và lưu CSDL...")
-    
-    for filepath in tqdm(image_files, desc="Processing", unit="ảnh"):
+    errors: list[dict] = []
+    start = time.time()
+
+    for filepath in tqdm(image_files, desc="Đang build DB"):
         try:
-            # Đọc ảnh
             image = cv2.imread(filepath)
             if image is None:
-                errors += 1
-                continue
-            
-            # Lấy thông tin file
-            filename = os.path.basename(filepath)
+                raise ValueError("Không thể đọc ảnh")
+            h, w = image.shape[:2]
+            features = extract_all_features(image)
             file_size_kb = os.path.getsize(filepath) / 1024.0
-            h_orig, w_orig = image.shape[:2]
-            
-            # Resize
-            image_resized = cv2.resize(image, TARGET_SIZE)
-            
-            # Trích xuất đặc trưng
-            features = extract_all_features(image_resized)
-            
-            # Lấy category từ tên thư mục
             category = extract_category_from_path(filepath, dataset_dir)
-            
-            # Lưu vào CSDL
             insert_flower(
-                filename=filename,
+                filename=os.path.basename(filepath),
                 filepath=os.path.abspath(filepath),
-                width=w_orig,
-                height=h_orig,
+                width=w,
+                height=h,
                 file_size_kb=file_size_kb,
                 features_dict=features,
-                category=category
+                category=category,
             )
-            
             success += 1
-            
-        except Exception as e:
-            errors += 1
-            print(f"\n[LỖI] {filepath}: {e}")
-    
-    elapsed = time.time() - start_time
-    
-    # Thống kê
-    print("\n" + "=" * 60)
-    print("   KẾT QUẢ XÂY DỰNG CSDL")
-    print("=" * 60)
-    print(f"  Tổng ảnh xử lý:    {total_files}")
-    print(f"  Thành công:         {success}")
-    print(f"  Lỗi:               {errors}")
-    print(f"  Thời gian:          {elapsed:.1f}s ({elapsed/max(success,1):.2f}s/ảnh)")
-    print(f"  Tổng ảnh trong DB:  {get_total_count()}")
-    print("=" * 60)
+        except Exception as exc:
+            errors.append({"filepath": filepath, "error": str(exc)})
+
+    elapsed = time.time() - start
+    report = {
+        "dataset_dir": os.path.abspath(dataset_dir),
+        "total_files": len(image_files),
+        "success": success,
+        "errors": errors,
+        "elapsed_seconds": round(elapsed, 3),
+        "db_total": get_total_count(),
+    }
+    report_path = os.path.join(RESULTS_DIR, "build_report.json")
+    with open(report_path, "w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, indent=2)
+    return report
 
 
-if __name__ == '__main__':
-    import argparse
-    
-    parser = argparse.ArgumentParser(description='Xây dựng CSDL ảnh bông hoa')
-    parser.add_argument('--dir', type=str, default=None,
-                        help='Thư mục chứa ảnh (mặc định: dataset/flowers/)')
-    parser.add_argument('--rebuild', action='store_true',
-                        help='Xóa CSDL cũ và build lại')
-    
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Build SQLite database từ tập ảnh hoa")
+    parser.add_argument("--dir", default=None, help="Thư mục ảnh")
+    parser.add_argument("--rebuild", action="store_true", help="Xóa DB cũ rồi build lại")
     args = parser.parse_args()
-    build_database(dataset_dir=args.dir, rebuild=args.rebuild)
+    report = build_database(dataset_dir=args.dir, rebuild=args.rebuild)
+    print(json.dumps(report, ensure_ascii=False, indent=2))

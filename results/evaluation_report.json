@@ -1,0 +1,3301 @@
+{
+  "k": 5,
+  "num_queries": 88,
+  "mean_precision_at_k": 0.5841,
+  "per_category": {
+    "type_00": {
+      "count": 10,
+      "mean_precision": 0.82
+    },
+    "type_01": {
+      "count": 10,
+      "mean_precision": 0.38
+    },
+    "type_02": {
+      "count": 10,
+      "mean_precision": 0.54
+    },
+    "type_03": {
+      "count": 10,
+      "mean_precision": 0.72
+    },
+    "type_04": {
+      "count": 10,
+      "mean_precision": 0.72
+    },
+    "type_05": {
+      "count": 10,
+      "mean_precision": 0.82
+    },
+    "type_06": {
+      "count": 10,
+      "mean_precision": 0.42
+    },
+    "type_07": {
+      "count": 10,
+      "mean_precision": 0.62
+    },
+    "type_08": {
+      "count": 8,
+      "mean_precision": 0.125
+    }
+  },
+  "details": [
+    {
+      "query": "image_00001.jpg",
+      "category": "type_00",
+      "precision_at_k": 1.0,
+      "top_results": [
+        {
+          "file": "image_00166.jpg",
+          "sim": 0.8046,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00062.jpg",
+          "sim": 0.7999,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00068.jpg",
+          "sim": 0.7997,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00017.jpg",
+          "sim": 0.79,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00072.jpg",
+          "sim": 0.7899,
+          "cat": "type_00",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_00002.jpg",
+      "category": "type_00",
+      "precision_at_k": 0.4,
+      "top_results": [
+        {
+          "file": "image_00024.jpg",
+          "sim": 0.719,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_05260.jpg",
+          "sim": 0.7187,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_07102.jpg",
+          "sim": 0.7182,
+          "cat": "type_07",
+          "correct": false
+        },
+        {
+          "file": "image_05213.jpg",
+          "sim": 0.7173,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_00214.jpg",
+          "sim": 0.7171,
+          "cat": "type_00",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_00010.jpg",
+      "category": "type_00",
+      "precision_at_k": 0.4,
+      "top_results": [
+        {
+          "file": "image_07101.jpg",
+          "sim": 0.7294,
+          "cat": "type_07",
+          "correct": false
+        },
+        {
+          "file": "image_05972.jpg",
+          "sim": 0.6837,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_00070.jpg",
+          "sim": 0.6779,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00068.jpg",
+          "sim": 0.67,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_05907.jpg",
+          "sim": 0.6699,
+          "cat": "type_05",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_00017.jpg",
+      "category": "type_00",
+      "precision_at_k": 1.0,
+      "top_results": [
+        {
+          "file": "image_00001.jpg",
+          "sim": 0.79,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00068.jpg",
+          "sim": 0.7674,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00166.jpg",
+          "sim": 0.7665,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00072.jpg",
+          "sim": 0.7533,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00062.jpg",
+          "sim": 0.7457,
+          "cat": "type_00",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_00024.jpg",
+      "category": "type_00",
+      "precision_at_k": 0.6,
+      "top_results": [
+        {
+          "file": "image_00214.jpg",
+          "sim": 0.8629,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00204.jpg",
+          "sim": 0.7999,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_07102.jpg",
+          "sim": 0.7848,
+          "cat": "type_07",
+          "correct": false
+        },
+        {
+          "file": "image_00070.jpg",
+          "sim": 0.7759,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_07113.jpg",
+          "sim": 0.7688,
+          "cat": "type_07",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_00037.jpg",
+      "category": "type_00",
+      "precision_at_k": 0.8,
+      "top_results": [
+        {
+          "file": "image_00072.jpg",
+          "sim": 0.853,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00166.jpg",
+          "sim": 0.7813,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00070.jpg",
+          "sim": 0.7656,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00214.jpg",
+          "sim": 0.7555,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_01620.jpg",
+          "sim": 0.7497,
+          "cat": "type_01",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_00062.jpg",
+      "category": "type_00",
+      "precision_at_k": 1.0,
+      "top_results": [
+        {
+          "file": "image_00072.jpg",
+          "sim": 0.8185,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00068.jpg",
+          "sim": 0.8099,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00095.jpg",
+          "sim": 0.8056,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00001.jpg",
+          "sim": 0.7999,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00204.jpg",
+          "sim": 0.7896,
+          "cat": "type_00",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_00068.jpg",
+      "category": "type_00",
+      "precision_at_k": 1.0,
+      "top_results": [
+        {
+          "file": "image_00062.jpg",
+          "sim": 0.8099,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00070.jpg",
+          "sim": 0.8065,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00001.jpg",
+          "sim": 0.7997,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00072.jpg",
+          "sim": 0.785,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00166.jpg",
+          "sim": 0.7844,
+          "cat": "type_00",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_00070.jpg",
+      "category": "type_00",
+      "precision_at_k": 1.0,
+      "top_results": [
+        {
+          "file": "image_00068.jpg",
+          "sim": 0.8065,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00062.jpg",
+          "sim": 0.7849,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00072.jpg",
+          "sim": 0.781,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00214.jpg",
+          "sim": 0.7802,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00024.jpg",
+          "sim": 0.7759,
+          "cat": "type_00",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_00072.jpg",
+      "category": "type_00",
+      "precision_at_k": 1.0,
+      "top_results": [
+        {
+          "file": "image_00037.jpg",
+          "sim": 0.853,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00062.jpg",
+          "sim": 0.8185,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00001.jpg",
+          "sim": 0.7899,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00068.jpg",
+          "sim": 0.785,
+          "cat": "type_00",
+          "correct": true
+        },
+        {
+          "file": "image_00070.jpg",
+          "sim": 0.781,
+          "cat": "type_00",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_01000.jpg",
+      "category": "type_01",
+      "precision_at_k": 0.4,
+      "top_results": [
+        {
+          "file": "image_01021.jpg",
+          "sim": 0.9044,
+          "cat": "type_01",
+          "correct": true
+        },
+        {
+          "file": "image_00991.jpg",
+          "sim": 0.8865,
+          "cat": "type_00",
+          "correct": false
+        },
+        {
+          "file": "image_04495.jpg",
+          "sim": 0.8608,
+          "cat": "type_04",
+          "correct": false
+        },
+        {
+          "file": "image_01003.jpg",
+          "sim": 0.8472,
+          "cat": "type_01",
+          "correct": true
+        },
+        {
+          "file": "image_00652.jpg",
+          "sim": 0.8436,
+          "cat": "type_00",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_01003.jpg",
+      "category": "type_01",
+      "precision_at_k": 0.0,
+      "top_results": [
+        {
+          "file": "image_00997.jpg",
+          "sim": 0.9378,
+          "cat": "type_00",
+          "correct": false
+        },
+        {
+          "file": "image_00996.jpg",
+          "sim": 0.9065,
+          "cat": "type_00",
+          "correct": false
+        },
+        {
+          "file": "image_00994.jpg",
+          "sim": 0.8945,
+          "cat": "type_00",
+          "correct": false
+        },
+        {
+          "file": "image_00999.jpg",
+          "sim": 0.8826,
+          "cat": "type_00",
+          "correct": false
+        },
+        {
+          "file": "image_05432.jpg",
+          "sim": 0.8695,
+          "cat": "type_05",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_01021.jpg",
+      "category": "type_01",
+      "precision_at_k": 0.2,
+      "top_results": [
+        {
+          "file": "image_01000.jpg",
+          "sim": 0.9044,
+          "cat": "type_01",
+          "correct": true
+        },
+        {
+          "file": "image_00991.jpg",
+          "sim": 0.876,
+          "cat": "type_00",
+          "correct": false
+        },
+        {
+          "file": "image_04647.jpg",
+          "sim": 0.8595,
+          "cat": "type_04",
+          "correct": false
+        },
+        {
+          "file": "image_03195.jpg",
+          "sim": 0.8516,
+          "cat": "type_03",
+          "correct": false
+        },
+        {
+          "file": "image_00652.jpg",
+          "sim": 0.8491,
+          "cat": "type_00",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_01022.jpg",
+      "category": "type_01",
+      "precision_at_k": 0.2,
+      "top_results": [
+        {
+          "file": "image_00994.jpg",
+          "sim": 0.8791,
+          "cat": "type_00",
+          "correct": false
+        },
+        {
+          "file": "image_00999.jpg",
+          "sim": 0.8634,
+          "cat": "type_00",
+          "correct": false
+        },
+        {
+          "file": "image_00997.jpg",
+          "sim": 0.8626,
+          "cat": "type_00",
+          "correct": false
+        },
+        {
+          "file": "image_01003.jpg",
+          "sim": 0.8522,
+          "cat": "type_01",
+          "correct": true
+        },
+        {
+          "file": "image_00995.jpg",
+          "sim": 0.8397,
+          "cat": "type_00",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_01144.jpg",
+      "category": "type_01",
+      "precision_at_k": 0.6,
+      "top_results": [
+        {
+          "file": "image_01272.jpg",
+          "sim": 0.74,
+          "cat": "type_01",
+          "correct": true
+        },
+        {
+          "file": "image_01279.jpg",
+          "sim": 0.7399,
+          "cat": "type_01",
+          "correct": true
+        },
+        {
+          "file": "image_01152.jpg",
+          "sim": 0.7362,
+          "cat": "type_01",
+          "correct": true
+        },
+        {
+          "file": "image_04174.jpg",
+          "sim": 0.7247,
+          "cat": "type_04",
+          "correct": false
+        },
+        {
+          "file": "image_00924.jpg",
+          "sim": 0.7238,
+          "cat": "type_00",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_01152.jpg",
+      "category": "type_01",
+      "precision_at_k": 0.6,
+      "top_results": [
+        {
+          "file": "image_01273.jpg",
+          "sim": 0.7725,
+          "cat": "type_01",
+          "correct": true
+        },
+        {
+          "file": "image_01466.jpg",
+          "sim": 0.7715,
+          "cat": "type_01",
+          "correct": true
+        },
+        {
+          "file": "image_01161.jpg",
+          "sim": 0.7629,
+          "cat": "type_01",
+          "correct": true
+        },
+        {
+          "file": "image_04170.jpg",
+          "sim": 0.7589,
+          "cat": "type_04",
+          "correct": false
+        },
+        {
+          "file": "image_00860.jpg",
+          "sim": 0.7562,
+          "cat": "type_00",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_01155.jpg",
+      "category": "type_01",
+      "precision_at_k": 0.2,
+      "top_results": [
+        {
+          "file": "image_02763.jpg",
+          "sim": 0.7227,
+          "cat": "type_02",
+          "correct": false
+        },
+        {
+          "file": "image_02646.jpg",
+          "sim": 0.7091,
+          "cat": "type_02",
+          "correct": false
+        },
+        {
+          "file": "image_02764.jpg",
+          "sim": 0.7089,
+          "cat": "type_02",
+          "correct": false
+        },
+        {
+          "file": "image_01254.jpg",
+          "sim": 0.7076,
+          "cat": "type_01",
+          "correct": true
+        },
+        {
+          "file": "image_02744.jpg",
+          "sim": 0.7068,
+          "cat": "type_02",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_01161.jpg",
+      "category": "type_01",
+      "precision_at_k": 0.4,
+      "top_results": [
+        {
+          "file": "image_01466.jpg",
+          "sim": 0.7955,
+          "cat": "type_01",
+          "correct": true
+        },
+        {
+          "file": "image_01273.jpg",
+          "sim": 0.7801,
+          "cat": "type_01",
+          "correct": true
+        },
+        {
+          "file": "image_02085.jpg",
+          "sim": 0.7762,
+          "cat": "type_02",
+          "correct": false
+        },
+        {
+          "file": "image_02071.jpg",
+          "sim": 0.7667,
+          "cat": "type_02",
+          "correct": false
+        },
+        {
+          "file": "image_04266.jpg",
+          "sim": 0.7655,
+          "cat": "type_04",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_01174.jpg",
+      "category": "type_01",
+      "precision_at_k": 0.6,
+      "top_results": [
+        {
+          "file": "image_01307.jpg",
+          "sim": 0.7877,
+          "cat": "type_01",
+          "correct": true
+        },
+        {
+          "file": "image_01238.jpg",
+          "sim": 0.7761,
+          "cat": "type_01",
+          "correct": true
+        },
+        {
+          "file": "image_03465.jpg",
+          "sim": 0.7691,
+          "cat": "type_03",
+          "correct": false
+        },
+        {
+          "file": "image_01181.jpg",
+          "sim": 0.7314,
+          "cat": "type_01",
+          "correct": true
+        },
+        {
+          "file": "image_02870.jpg",
+          "sim": 0.7308,
+          "cat": "type_02",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_01181.jpg",
+      "category": "type_01",
+      "precision_at_k": 0.6,
+      "top_results": [
+        {
+          "file": "image_01238.jpg",
+          "sim": 0.8008,
+          "cat": "type_01",
+          "correct": true
+        },
+        {
+          "file": "image_05480.jpg",
+          "sim": 0.7579,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_01307.jpg",
+          "sim": 0.7491,
+          "cat": "type_01",
+          "correct": true
+        },
+        {
+          "file": "image_01174.jpg",
+          "sim": 0.7314,
+          "cat": "type_01",
+          "correct": true
+        },
+        {
+          "file": "image_02322.jpg",
+          "sim": 0.7299,
+          "cat": "type_02",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_02069.jpg",
+      "category": "type_02",
+      "precision_at_k": 1.0,
+      "top_results": [
+        {
+          "file": "image_02141.jpg",
+          "sim": 0.9115,
+          "cat": "type_02",
+          "correct": true
+        },
+        {
+          "file": "image_02084.jpg",
+          "sim": 0.8889,
+          "cat": "type_02",
+          "correct": true
+        },
+        {
+          "file": "image_02120.jpg",
+          "sim": 0.8717,
+          "cat": "type_02",
+          "correct": true
+        },
+        {
+          "file": "image_02121.jpg",
+          "sim": 0.8398,
+          "cat": "type_02",
+          "correct": true
+        },
+        {
+          "file": "image_02078.jpg",
+          "sim": 0.8236,
+          "cat": "type_02",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_02070.jpg",
+      "category": "type_02",
+      "precision_at_k": 0.0,
+      "top_results": [
+        {
+          "file": "image_01471.jpg",
+          "sim": 0.7889,
+          "cat": "type_01",
+          "correct": false
+        },
+        {
+          "file": "image_01415.jpg",
+          "sim": 0.781,
+          "cat": "type_01",
+          "correct": false
+        },
+        {
+          "file": "image_01390.jpg",
+          "sim": 0.7782,
+          "cat": "type_01",
+          "correct": false
+        },
+        {
+          "file": "image_01466.jpg",
+          "sim": 0.7669,
+          "cat": "type_01",
+          "correct": false
+        },
+        {
+          "file": "image_01406.jpg",
+          "sim": 0.762,
+          "cat": "type_01",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_02071.jpg",
+      "category": "type_02",
+      "precision_at_k": 0.4,
+      "top_results": [
+        {
+          "file": "image_02085.jpg",
+          "sim": 0.7816,
+          "cat": "type_02",
+          "correct": true
+        },
+        {
+          "file": "image_01722.jpg",
+          "sim": 0.7738,
+          "cat": "type_01",
+          "correct": false
+        },
+        {
+          "file": "image_01161.jpg",
+          "sim": 0.7667,
+          "cat": "type_01",
+          "correct": false
+        },
+        {
+          "file": "image_02588.jpg",
+          "sim": 0.7584,
+          "cat": "type_02",
+          "correct": true
+        },
+        {
+          "file": "image_01432.jpg",
+          "sim": 0.7461,
+          "cat": "type_01",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_02072.jpg",
+      "category": "type_02",
+      "precision_at_k": 0.6,
+      "top_results": [
+        {
+          "file": "image_02559.jpg",
+          "sim": 0.8401,
+          "cat": "type_02",
+          "correct": true
+        },
+        {
+          "file": "image_02097.jpg",
+          "sim": 0.7551,
+          "cat": "type_02",
+          "correct": true
+        },
+        {
+          "file": "image_05915.jpg",
+          "sim": 0.751,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_04394.jpg",
+          "sim": 0.7486,
+          "cat": "type_04",
+          "correct": false
+        },
+        {
+          "file": "image_02141.jpg",
+          "sim": 0.7408,
+          "cat": "type_02",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_02073.jpg",
+      "category": "type_02",
+      "precision_at_k": 0.0,
+      "top_results": [
+        {
+          "file": "image_06154.jpg",
+          "sim": 0.7379,
+          "cat": "type_06",
+          "correct": false
+        },
+        {
+          "file": "image_05949.jpg",
+          "sim": 0.7352,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_04944.jpg",
+          "sim": 0.7169,
+          "cat": "type_04",
+          "correct": false
+        },
+        {
+          "file": "image_05994.jpg",
+          "sim": 0.712,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_05908.jpg",
+          "sim": 0.7112,
+          "cat": "type_05",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_02074.jpg",
+      "category": "type_02",
+      "precision_at_k": 1.0,
+      "top_results": [
+        {
+          "file": "image_02106.jpg",
+          "sim": 0.8259,
+          "cat": "type_02",
+          "correct": true
+        },
+        {
+          "file": "image_02075.jpg",
+          "sim": 0.7599,
+          "cat": "type_02",
+          "correct": true
+        },
+        {
+          "file": "image_02119.jpg",
+          "sim": 0.753,
+          "cat": "type_02",
+          "correct": true
+        },
+        {
+          "file": "image_02473.jpg",
+          "sim": 0.7466,
+          "cat": "type_02",
+          "correct": true
+        },
+        {
+          "file": "image_02543.jpg",
+          "sim": 0.7455,
+          "cat": "type_02",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_02075.jpg",
+      "category": "type_02",
+      "precision_at_k": 1.0,
+      "top_results": [
+        {
+          "file": "image_02119.jpg",
+          "sim": 0.8328,
+          "cat": "type_02",
+          "correct": true
+        },
+        {
+          "file": "image_02106.jpg",
+          "sim": 0.8092,
+          "cat": "type_02",
+          "correct": true
+        },
+        {
+          "file": "image_02578.jpg",
+          "sim": 0.7888,
+          "cat": "type_02",
+          "correct": true
+        },
+        {
+          "file": "image_02120.jpg",
+          "sim": 0.7808,
+          "cat": "type_02",
+          "correct": true
+        },
+        {
+          "file": "image_02082.jpg",
+          "sim": 0.7785,
+          "cat": "type_02",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_02076.jpg",
+      "category": "type_02",
+      "precision_at_k": 0.0,
+      "top_results": [
+        {
+          "file": "image_05924.jpg",
+          "sim": 0.7961,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_05510.jpg",
+          "sim": 0.7684,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_05949.jpg",
+          "sim": 0.7677,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_05964.jpg",
+          "sim": 0.7626,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_01382.jpg",
+          "sim": 0.7605,
+          "cat": "type_01",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_02078.jpg",
+      "category": "type_02",
+      "precision_at_k": 0.8,
+      "top_results": [
+        {
+          "file": "image_02120.jpg",
+          "sim": 0.8613,
+          "cat": "type_02",
+          "correct": true
+        },
+        {
+          "file": "image_05933.jpg",
+          "sim": 0.8371,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_02141.jpg",
+          "sim": 0.8308,
+          "cat": "type_02",
+          "correct": true
+        },
+        {
+          "file": "image_02084.jpg",
+          "sim": 0.8287,
+          "cat": "type_02",
+          "correct": true
+        },
+        {
+          "file": "image_02082.jpg",
+          "sim": 0.8273,
+          "cat": "type_02",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_02081.jpg",
+      "category": "type_02",
+      "precision_at_k": 0.6,
+      "top_results": [
+        {
+          "file": "image_02121.jpg",
+          "sim": 0.8155,
+          "cat": "type_02",
+          "correct": true
+        },
+        {
+          "file": "image_02091.jpg",
+          "sim": 0.801,
+          "cat": "type_02",
+          "correct": true
+        },
+        {
+          "file": "image_05915.jpg",
+          "sim": 0.7967,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_05970.jpg",
+          "sim": 0.7874,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_02069.jpg",
+          "sim": 0.7767,
+          "cat": "type_02",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_03182.jpg",
+      "category": "type_03",
+      "precision_at_k": 0.8,
+      "top_results": [
+        {
+          "file": "image_03183.jpg",
+          "sim": 0.9376,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_03215.jpg",
+          "sim": 0.9196,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_03194.jpg",
+          "sim": 0.8976,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_00949.jpg",
+          "sim": 0.8913,
+          "cat": "type_00",
+          "correct": false
+        },
+        {
+          "file": "image_03275.jpg",
+          "sim": 0.8911,
+          "cat": "type_03",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_03183.jpg",
+      "category": "type_03",
+      "precision_at_k": 0.8,
+      "top_results": [
+        {
+          "file": "image_03182.jpg",
+          "sim": 0.9376,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_03215.jpg",
+          "sim": 0.9209,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_03195.jpg",
+          "sim": 0.9003,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_03194.jpg",
+          "sim": 0.895,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_04669.jpg",
+          "sim": 0.8939,
+          "cat": "type_04",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_03185.jpg",
+      "category": "type_03",
+      "precision_at_k": 0.8,
+      "top_results": [
+        {
+          "file": "image_03215.jpg",
+          "sim": 0.8478,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_03183.jpg",
+          "sim": 0.8468,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_03182.jpg",
+          "sim": 0.8443,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_03194.jpg",
+          "sim": 0.8415,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_05192.jpg",
+          "sim": 0.8381,
+          "cat": "type_05",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_03187.jpg",
+      "category": "type_03",
+      "precision_at_k": 0.8,
+      "top_results": [
+        {
+          "file": "image_03183.jpg",
+          "sim": 0.8854,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_03182.jpg",
+          "sim": 0.8628,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_03195.jpg",
+          "sim": 0.8614,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_03215.jpg",
+          "sim": 0.8603,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_05432.jpg",
+          "sim": 0.8586,
+          "cat": "type_05",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_03194.jpg",
+      "category": "type_03",
+      "precision_at_k": 0.6,
+      "top_results": [
+        {
+          "file": "image_03195.jpg",
+          "sim": 0.9108,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_00949.jpg",
+          "sim": 0.9,
+          "cat": "type_00",
+          "correct": false
+        },
+        {
+          "file": "image_03182.jpg",
+          "sim": 0.8976,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_00953.jpg",
+          "sim": 0.8956,
+          "cat": "type_00",
+          "correct": false
+        },
+        {
+          "file": "image_03183.jpg",
+          "sim": 0.895,
+          "cat": "type_03",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_03195.jpg",
+      "category": "type_03",
+      "precision_at_k": 0.6,
+      "top_results": [
+        {
+          "file": "image_03194.jpg",
+          "sim": 0.9108,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_00953.jpg",
+          "sim": 0.9014,
+          "cat": "type_00",
+          "correct": false
+        },
+        {
+          "file": "image_03183.jpg",
+          "sim": 0.9003,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_03215.jpg",
+          "sim": 0.8909,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_00952.jpg",
+          "sim": 0.8908,
+          "cat": "type_00",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_03199.jpg",
+      "category": "type_03",
+      "precision_at_k": 0.2,
+      "top_results": [
+        {
+          "file": "image_05197.jpg",
+          "sim": 0.9033,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_05192.jpg",
+          "sim": 0.887,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_00952.jpg",
+          "sim": 0.8839,
+          "cat": "type_00",
+          "correct": false
+        },
+        {
+          "file": "image_03275.jpg",
+          "sim": 0.8816,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_00971.jpg",
+          "sim": 0.8807,
+          "cat": "type_00",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_03215.jpg",
+      "category": "type_03",
+      "precision_at_k": 1.0,
+      "top_results": [
+        {
+          "file": "image_03183.jpg",
+          "sim": 0.9209,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_03182.jpg",
+          "sim": 0.9196,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_03194.jpg",
+          "sim": 0.8916,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_03195.jpg",
+          "sim": 0.8909,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_03273.jpg",
+          "sim": 0.8815,
+          "cat": "type_03",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_03266.jpg",
+      "category": "type_03",
+      "precision_at_k": 1.0,
+      "top_results": [
+        {
+          "file": "image_03215.jpg",
+          "sim": 0.878,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_03269.jpg",
+          "sim": 0.8648,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_03182.jpg",
+          "sim": 0.8644,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_03183.jpg",
+          "sim": 0.863,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_03273.jpg",
+          "sim": 0.8609,
+          "cat": "type_03",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_03269.jpg",
+      "category": "type_03",
+      "precision_at_k": 0.6,
+      "top_results": [
+        {
+          "file": "image_03275.jpg",
+          "sim": 0.8948,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_05186.jpg",
+          "sim": 0.8713,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_03273.jpg",
+          "sim": 0.869,
+          "cat": "type_03",
+          "correct": true
+        },
+        {
+          "file": "image_05192.jpg",
+          "sim": 0.869,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_03199.jpg",
+          "sim": 0.868,
+          "cat": "type_03",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_04018.jpg",
+      "category": "type_04",
+      "precision_at_k": 0.8,
+      "top_results": [
+        {
+          "file": "image_04044.jpg",
+          "sim": 0.7666,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04487.jpg",
+          "sim": 0.7641,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04034.jpg",
+          "sim": 0.7515,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04648.jpg",
+          "sim": 0.751,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_05997.jpg",
+          "sim": 0.7419,
+          "cat": "type_05",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_04019.jpg",
+      "category": "type_04",
+      "precision_at_k": 0.0,
+      "top_results": [
+        {
+          "file": "image_06546.jpg",
+          "sim": 0.8773,
+          "cat": "type_06",
+          "correct": false
+        },
+        {
+          "file": "image_06533.jpg",
+          "sim": 0.8758,
+          "cat": "type_06",
+          "correct": false
+        },
+        {
+          "file": "image_06537.jpg",
+          "sim": 0.8696,
+          "cat": "type_06",
+          "correct": false
+        },
+        {
+          "file": "image_06534.jpg",
+          "sim": 0.8637,
+          "cat": "type_06",
+          "correct": false
+        },
+        {
+          "file": "image_05005.jpg",
+          "sim": 0.8637,
+          "cat": "type_05",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_04034.jpg",
+      "category": "type_04",
+      "precision_at_k": 0.6,
+      "top_results": [
+        {
+          "file": "image_04035.jpg",
+          "sim": 0.8484,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04648.jpg",
+          "sim": 0.8355,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04044.jpg",
+          "sim": 0.8276,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_05407.jpg",
+          "sim": 0.8096,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_05932.jpg",
+          "sim": 0.8093,
+          "cat": "type_05",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_04035.jpg",
+      "category": "type_04",
+      "precision_at_k": 0.8,
+      "top_results": [
+        {
+          "file": "image_04034.jpg",
+          "sim": 0.8484,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04048.jpg",
+          "sim": 0.828,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04044.jpg",
+          "sim": 0.8252,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04019.jpg",
+          "sim": 0.8162,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_05014.jpg",
+          "sim": 0.8145,
+          "cat": "type_05",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_04044.jpg",
+      "category": "type_04",
+      "precision_at_k": 0.8,
+      "top_results": [
+        {
+          "file": "image_04019.jpg",
+          "sim": 0.8499,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04648.jpg",
+          "sim": 0.8346,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04034.jpg",
+          "sim": 0.8276,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_06533.jpg",
+          "sim": 0.8261,
+          "cat": "type_06",
+          "correct": false
+        },
+        {
+          "file": "image_04035.jpg",
+          "sim": 0.8252,
+          "cat": "type_04",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_04048.jpg",
+      "category": "type_04",
+      "precision_at_k": 1.0,
+      "top_results": [
+        {
+          "file": "image_04070.jpg",
+          "sim": 0.8517,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04668.jpg",
+          "sim": 0.8488,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04019.jpg",
+          "sim": 0.8346,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04035.jpg",
+          "sim": 0.828,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04658.jpg",
+          "sim": 0.823,
+          "cat": "type_04",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_04069.jpg",
+      "category": "type_04",
+      "precision_at_k": 0.8,
+      "top_results": [
+        {
+          "file": "image_04071.jpg",
+          "sim": 0.8659,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_05014.jpg",
+          "sim": 0.8149,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_04019.jpg",
+          "sim": 0.8129,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04048.jpg",
+          "sim": 0.8116,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04035.jpg",
+          "sim": 0.8089,
+          "cat": "type_04",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_04070.jpg",
+      "category": "type_04",
+      "precision_at_k": 0.8,
+      "top_results": [
+        {
+          "file": "image_04048.jpg",
+          "sim": 0.8517,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04657.jpg",
+          "sim": 0.8361,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_05446.jpg",
+          "sim": 0.8278,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_04965.jpg",
+          "sim": 0.827,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04019.jpg",
+          "sim": 0.8198,
+          "cat": "type_04",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_04071.jpg",
+      "category": "type_04",
+      "precision_at_k": 0.8,
+      "top_results": [
+        {
+          "file": "image_04069.jpg",
+          "sim": 0.8659,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04044.jpg",
+          "sim": 0.8164,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04019.jpg",
+          "sim": 0.8129,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04034.jpg",
+          "sim": 0.7873,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_06540.jpg",
+          "sim": 0.7792,
+          "cat": "type_06",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_04162.jpg",
+      "category": "type_04",
+      "precision_at_k": 0.8,
+      "top_results": [
+        {
+          "file": "image_04184.jpg",
+          "sim": 0.8573,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04177.jpg",
+          "sim": 0.8222,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04176.jpg",
+          "sim": 0.8173,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_04179.jpg",
+          "sim": 0.7872,
+          "cat": "type_04",
+          "correct": true
+        },
+        {
+          "file": "image_02119.jpg",
+          "sim": 0.7751,
+          "cat": "type_02",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_05005.jpg",
+      "category": "type_05",
+      "precision_at_k": 0.0,
+      "top_results": [
+        {
+          "file": "image_06566.jpg",
+          "sim": 0.9109,
+          "cat": "type_06",
+          "correct": false
+        },
+        {
+          "file": "image_06546.jpg",
+          "sim": 0.8914,
+          "cat": "type_06",
+          "correct": false
+        },
+        {
+          "file": "image_04647.jpg",
+          "sim": 0.8897,
+          "cat": "type_04",
+          "correct": false
+        },
+        {
+          "file": "image_04965.jpg",
+          "sim": 0.8878,
+          "cat": "type_04",
+          "correct": false
+        },
+        {
+          "file": "image_06539.jpg",
+          "sim": 0.8837,
+          "cat": "type_06",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_05014.jpg",
+      "category": "type_05",
+      "precision_at_k": 0.2,
+      "top_results": [
+        {
+          "file": "image_04974.jpg",
+          "sim": 0.8597,
+          "cat": "type_04",
+          "correct": false
+        },
+        {
+          "file": "image_06544.jpg",
+          "sim": 0.8399,
+          "cat": "type_06",
+          "correct": false
+        },
+        {
+          "file": "image_04659.jpg",
+          "sim": 0.8311,
+          "cat": "type_04",
+          "correct": false
+        },
+        {
+          "file": "image_05700.jpg",
+          "sim": 0.8283,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_04668.jpg",
+          "sim": 0.8232,
+          "cat": "type_04",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_05020.jpg",
+      "category": "type_05",
+      "precision_at_k": 1.0,
+      "top_results": [
+        {
+          "file": "image_05040.jpg",
+          "sim": 0.9109,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05030.jpg",
+          "sim": 0.9026,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05063.jpg",
+          "sim": 0.8914,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05077.jpg",
+          "sim": 0.8881,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05039.jpg",
+          "sim": 0.8879,
+          "cat": "type_05",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_05026.jpg",
+      "category": "type_05",
+      "precision_at_k": 1.0,
+      "top_results": [
+        {
+          "file": "image_05058.jpg",
+          "sim": 0.9216,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05064.jpg",
+          "sim": 0.9018,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05077.jpg",
+          "sim": 0.8893,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05063.jpg",
+          "sim": 0.8773,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05040.jpg",
+          "sim": 0.8733,
+          "cat": "type_05",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_05029.jpg",
+      "category": "type_05",
+      "precision_at_k": 1.0,
+      "top_results": [
+        {
+          "file": "image_05041.jpg",
+          "sim": 0.8968,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05030.jpg",
+          "sim": 0.8633,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05071.jpg",
+          "sim": 0.8631,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05063.jpg",
+          "sim": 0.8587,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05073.jpg",
+          "sim": 0.8449,
+          "cat": "type_05",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_05030.jpg",
+      "category": "type_05",
+      "precision_at_k": 1.0,
+      "top_results": [
+        {
+          "file": "image_05039.jpg",
+          "sim": 0.9085,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05063.jpg",
+          "sim": 0.9029,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05020.jpg",
+          "sim": 0.9026,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05073.jpg",
+          "sim": 0.9008,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05077.jpg",
+          "sim": 0.8933,
+          "cat": "type_05",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_05039.jpg",
+      "category": "type_05",
+      "precision_at_k": 1.0,
+      "top_results": [
+        {
+          "file": "image_05081.jpg",
+          "sim": 0.9255,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05030.jpg",
+          "sim": 0.9085,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05077.jpg",
+          "sim": 0.9041,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05063.jpg",
+          "sim": 0.8996,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05020.jpg",
+          "sim": 0.8879,
+          "cat": "type_05",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_05040.jpg",
+      "category": "type_05",
+      "precision_at_k": 1.0,
+      "top_results": [
+        {
+          "file": "image_05077.jpg",
+          "sim": 0.9217,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05020.jpg",
+          "sim": 0.9109,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05063.jpg",
+          "sim": 0.9082,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05064.jpg",
+          "sim": 0.9004,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05073.jpg",
+          "sim": 0.8986,
+          "cat": "type_05",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_05041.jpg",
+      "category": "type_05",
+      "precision_at_k": 1.0,
+      "top_results": [
+        {
+          "file": "image_05071.jpg",
+          "sim": 0.9014,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05029.jpg",
+          "sim": 0.8968,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05081.jpg",
+          "sim": 0.8793,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05039.jpg",
+          "sim": 0.8718,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05063.jpg",
+          "sim": 0.8711,
+          "cat": "type_05",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_05058.jpg",
+      "category": "type_05",
+      "precision_at_k": 1.0,
+      "top_results": [
+        {
+          "file": "image_05064.jpg",
+          "sim": 0.9408,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05026.jpg",
+          "sim": 0.9216,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05059.jpg",
+          "sim": 0.9155,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05077.jpg",
+          "sim": 0.9101,
+          "cat": "type_05",
+          "correct": true
+        },
+        {
+          "file": "image_05040.jpg",
+          "sim": 0.8879,
+          "cat": "type_05",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_06154.jpg",
+      "category": "type_06",
+      "precision_at_k": 0.0,
+      "top_results": [
+        {
+          "file": "image_02073.jpg",
+          "sim": 0.7379,
+          "cat": "type_02",
+          "correct": false
+        },
+        {
+          "file": "image_05949.jpg",
+          "sim": 0.7273,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_04928.jpg",
+          "sim": 0.7135,
+          "cat": "type_04",
+          "correct": false
+        },
+        {
+          "file": "image_05926.jpg",
+          "sim": 0.7043,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_05908.jpg",
+          "sim": 0.7031,
+          "cat": "type_05",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_06158.jpg",
+      "category": "type_06",
+      "precision_at_k": 0.6,
+      "top_results": [
+        {
+          "file": "image_06179.jpg",
+          "sim": 0.846,
+          "cat": "type_06",
+          "correct": true
+        },
+        {
+          "file": "image_05929.jpg",
+          "sim": 0.8294,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_05346.jpg",
+          "sim": 0.7957,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_06177.jpg",
+          "sim": 0.791,
+          "cat": "type_06",
+          "correct": true
+        },
+        {
+          "file": "image_06168.jpg",
+          "sim": 0.7859,
+          "cat": "type_06",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_06168.jpg",
+      "category": "type_06",
+      "precision_at_k": 0.4,
+      "top_results": [
+        {
+          "file": "image_06179.jpg",
+          "sim": 0.8076,
+          "cat": "type_06",
+          "correct": true
+        },
+        {
+          "file": "image_06158.jpg",
+          "sim": 0.7859,
+          "cat": "type_06",
+          "correct": true
+        },
+        {
+          "file": "image_05929.jpg",
+          "sim": 0.7816,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_05232.jpg",
+          "sim": 0.7716,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_05254.jpg",
+          "sim": 0.7662,
+          "cat": "type_05",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_06177.jpg",
+      "category": "type_06",
+      "precision_at_k": 0.4,
+      "top_results": [
+        {
+          "file": "image_05929.jpg",
+          "sim": 0.8554,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_06179.jpg",
+          "sim": 0.836,
+          "cat": "type_06",
+          "correct": true
+        },
+        {
+          "file": "image_01594.jpg",
+          "sim": 0.7921,
+          "cat": "type_01",
+          "correct": false
+        },
+        {
+          "file": "image_06158.jpg",
+          "sim": 0.791,
+          "cat": "type_06",
+          "correct": true
+        },
+        {
+          "file": "image_02375.jpg",
+          "sim": 0.783,
+          "cat": "type_02",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_06179.jpg",
+      "category": "type_06",
+      "precision_at_k": 0.6,
+      "top_results": [
+        {
+          "file": "image_06158.jpg",
+          "sim": 0.846,
+          "cat": "type_06",
+          "correct": true
+        },
+        {
+          "file": "image_05929.jpg",
+          "sim": 0.8377,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_06177.jpg",
+          "sim": 0.836,
+          "cat": "type_06",
+          "correct": true
+        },
+        {
+          "file": "image_06168.jpg",
+          "sim": 0.8076,
+          "cat": "type_06",
+          "correct": true
+        },
+        {
+          "file": "image_05346.jpg",
+          "sim": 0.7911,
+          "cat": "type_05",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_06181.jpg",
+      "category": "type_06",
+      "precision_at_k": 0.0,
+      "top_results": [
+        {
+          "file": "image_07094.jpg",
+          "sim": 0.8341,
+          "cat": "type_07",
+          "correct": false
+        },
+        {
+          "file": "image_07109.jpg",
+          "sim": 0.8058,
+          "cat": "type_07",
+          "correct": false
+        },
+        {
+          "file": "image_05346.jpg",
+          "sim": 0.7957,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_05374.jpg",
+          "sim": 0.7953,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_07086.jpg",
+          "sim": 0.791,
+          "cat": "type_07",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_06189.jpg",
+      "category": "type_06",
+      "precision_at_k": 0.4,
+      "top_results": [
+        {
+          "file": "image_06181.jpg",
+          "sim": 0.7673,
+          "cat": "type_06",
+          "correct": true
+        },
+        {
+          "file": "image_05929.jpg",
+          "sim": 0.7638,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_06158.jpg",
+          "sim": 0.7622,
+          "cat": "type_06",
+          "correct": true
+        },
+        {
+          "file": "image_07094.jpg",
+          "sim": 0.7614,
+          "cat": "type_07",
+          "correct": false
+        },
+        {
+          "file": "image_01594.jpg",
+          "sim": 0.7612,
+          "cat": "type_01",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_06203.jpg",
+      "category": "type_06",
+      "precision_at_k": 0.4,
+      "top_results": [
+        {
+          "file": "image_06227.jpg",
+          "sim": 0.7926,
+          "cat": "type_06",
+          "correct": true
+        },
+        {
+          "file": "image_04572.jpg",
+          "sim": 0.7851,
+          "cat": "type_04",
+          "correct": false
+        },
+        {
+          "file": "image_05969.jpg",
+          "sim": 0.7698,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_06233.jpg",
+          "sim": 0.7651,
+          "cat": "type_06",
+          "correct": true
+        },
+        {
+          "file": "image_05306.jpg",
+          "sim": 0.7612,
+          "cat": "type_05",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_06209.jpg",
+      "category": "type_06",
+      "precision_at_k": 0.8,
+      "top_results": [
+        {
+          "file": "image_06225.jpg",
+          "sim": 0.8246,
+          "cat": "type_06",
+          "correct": true
+        },
+        {
+          "file": "image_06210.jpg",
+          "sim": 0.7934,
+          "cat": "type_06",
+          "correct": true
+        },
+        {
+          "file": "image_05298.jpg",
+          "sim": 0.7853,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_06232.jpg",
+          "sim": 0.7689,
+          "cat": "type_06",
+          "correct": true
+        },
+        {
+          "file": "image_06226.jpg",
+          "sim": 0.7411,
+          "cat": "type_06",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_06210.jpg",
+      "category": "type_06",
+      "precision_at_k": 0.6,
+      "top_results": [
+        {
+          "file": "image_06226.jpg",
+          "sim": 0.8023,
+          "cat": "type_06",
+          "correct": true
+        },
+        {
+          "file": "image_06209.jpg",
+          "sim": 0.7934,
+          "cat": "type_06",
+          "correct": true
+        },
+        {
+          "file": "image_06225.jpg",
+          "sim": 0.7767,
+          "cat": "type_06",
+          "correct": true
+        },
+        {
+          "file": "image_05966.jpg",
+          "sim": 0.7626,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_08184.jpg",
+          "sim": 0.7482,
+          "cat": "type_08",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_07086.jpg",
+      "category": "type_07",
+      "precision_at_k": 0.8,
+      "top_results": [
+        {
+          "file": "image_07119.jpg",
+          "sim": 0.8087,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_07094.jpg",
+          "sim": 0.807,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_06181.jpg",
+          "sim": 0.791,
+          "cat": "type_06",
+          "correct": false
+        },
+        {
+          "file": "image_07109.jpg",
+          "sim": 0.7862,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_07111.jpg",
+          "sim": 0.7684,
+          "cat": "type_07",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_07094.jpg",
+      "category": "type_07",
+      "precision_at_k": 0.6,
+      "top_results": [
+        {
+          "file": "image_07109.jpg",
+          "sim": 0.8975,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_06181.jpg",
+          "sim": 0.8341,
+          "cat": "type_06",
+          "correct": false
+        },
+        {
+          "file": "image_05346.jpg",
+          "sim": 0.812,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_07086.jpg",
+          "sim": 0.807,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_07119.jpg",
+          "sim": 0.802,
+          "cat": "type_07",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_07095.jpg",
+      "category": "type_07",
+      "precision_at_k": 0.6,
+      "top_results": [
+        {
+          "file": "image_07117.jpg",
+          "sim": 0.8876,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_08096.jpg",
+          "sim": 0.8455,
+          "cat": "type_08",
+          "correct": false
+        },
+        {
+          "file": "image_07113.jpg",
+          "sim": 0.816,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_07102.jpg",
+          "sim": 0.8024,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_00214.jpg",
+          "sim": 0.7667,
+          "cat": "type_00",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_07101.jpg",
+      "category": "type_07",
+      "precision_at_k": 0.0,
+      "top_results": [
+        {
+          "file": "image_00010.jpg",
+          "sim": 0.7294,
+          "cat": "type_00",
+          "correct": false
+        },
+        {
+          "file": "image_05930.jpg",
+          "sim": 0.7127,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_00166.jpg",
+          "sim": 0.6873,
+          "cat": "type_00",
+          "correct": false
+        },
+        {
+          "file": "image_04210.jpg",
+          "sim": 0.6869,
+          "cat": "type_04",
+          "correct": false
+        },
+        {
+          "file": "image_05971.jpg",
+          "sim": 0.6823,
+          "cat": "type_05",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_07102.jpg",
+      "category": "type_07",
+      "precision_at_k": 0.6,
+      "top_results": [
+        {
+          "file": "image_07095.jpg",
+          "sim": 0.8024,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_07113.jpg",
+          "sim": 0.7957,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_00214.jpg",
+          "sim": 0.7927,
+          "cat": "type_00",
+          "correct": false
+        },
+        {
+          "file": "image_07117.jpg",
+          "sim": 0.7895,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_00024.jpg",
+          "sim": 0.7848,
+          "cat": "type_00",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_07108.jpg",
+      "category": "type_07",
+      "precision_at_k": 0.8,
+      "top_results": [
+        {
+          "file": "image_07119.jpg",
+          "sim": 0.7528,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_05905.jpg",
+          "sim": 0.745,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_07117.jpg",
+          "sim": 0.7336,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_07102.jpg",
+          "sim": 0.7325,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_07113.jpg",
+          "sim": 0.7325,
+          "cat": "type_07",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_07109.jpg",
+      "category": "type_07",
+      "precision_at_k": 0.8,
+      "top_results": [
+        {
+          "file": "image_07094.jpg",
+          "sim": 0.8975,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_07119.jpg",
+          "sim": 0.8191,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_07111.jpg",
+          "sim": 0.812,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_07115.jpg",
+          "sim": 0.8108,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_06181.jpg",
+          "sim": 0.8058,
+          "cat": "type_06",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_07111.jpg",
+      "category": "type_07",
+      "precision_at_k": 0.8,
+      "top_results": [
+        {
+          "file": "image_07115.jpg",
+          "sim": 0.8218,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_07109.jpg",
+          "sim": 0.812,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_07119.jpg",
+          "sim": 0.7926,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_07094.jpg",
+          "sim": 0.7913,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_05942.jpg",
+          "sim": 0.7876,
+          "cat": "type_05",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_07113.jpg",
+      "category": "type_07",
+      "precision_at_k": 0.6,
+      "top_results": [
+        {
+          "file": "image_07095.jpg",
+          "sim": 0.816,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_07117.jpg",
+          "sim": 0.8128,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_00117.jpg",
+          "sim": 0.8012,
+          "cat": "type_00",
+          "correct": false
+        },
+        {
+          "file": "image_07102.jpg",
+          "sim": 0.7957,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_00214.jpg",
+          "sim": 0.7904,
+          "cat": "type_00",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_07114.jpg",
+      "category": "type_07",
+      "precision_at_k": 0.6,
+      "top_results": [
+        {
+          "file": "image_07113.jpg",
+          "sim": 0.7396,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_07108.jpg",
+          "sim": 0.7305,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_05931.jpg",
+          "sim": 0.7259,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_07095.jpg",
+          "sim": 0.7202,
+          "cat": "type_07",
+          "correct": true
+        },
+        {
+          "file": "image_06755.jpg",
+          "sim": 0.7197,
+          "cat": "type_06",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_08096.jpg",
+      "category": "type_08",
+      "precision_at_k": 0.0,
+      "top_results": [
+        {
+          "file": "image_07095.jpg",
+          "sim": 0.8455,
+          "cat": "type_07",
+          "correct": false
+        },
+        {
+          "file": "image_07117.jpg",
+          "sim": 0.8422,
+          "cat": "type_07",
+          "correct": false
+        },
+        {
+          "file": "image_07113.jpg",
+          "sim": 0.7634,
+          "cat": "type_07",
+          "correct": false
+        },
+        {
+          "file": "image_00070.jpg",
+          "sim": 0.7593,
+          "cat": "type_00",
+          "correct": false
+        },
+        {
+          "file": "image_07102.jpg",
+          "sim": 0.742,
+          "cat": "type_07",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_08128.jpg",
+      "category": "type_08",
+      "precision_at_k": 0.0,
+      "top_results": [
+        {
+          "file": "image_02864.jpg",
+          "sim": 0.8435,
+          "cat": "type_02",
+          "correct": false
+        },
+        {
+          "file": "image_02867.jpg",
+          "sim": 0.8343,
+          "cat": "type_02",
+          "correct": false
+        },
+        {
+          "file": "image_02900.jpg",
+          "sim": 0.806,
+          "cat": "type_02",
+          "correct": false
+        },
+        {
+          "file": "image_02870.jpg",
+          "sim": 0.799,
+          "cat": "type_02",
+          "correct": false
+        },
+        {
+          "file": "image_05562.jpg",
+          "sim": 0.7827,
+          "cat": "type_05",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_08175.jpg",
+      "category": "type_08",
+      "precision_at_k": 0.2,
+      "top_results": [
+        {
+          "file": "image_08180.jpg",
+          "sim": 0.7979,
+          "cat": "type_08",
+          "correct": true
+        },
+        {
+          "file": "image_01960.jpg",
+          "sim": 0.7485,
+          "cat": "type_01",
+          "correct": false
+        },
+        {
+          "file": "image_06748.jpg",
+          "sim": 0.746,
+          "cat": "type_06",
+          "correct": false
+        },
+        {
+          "file": "image_06226.jpg",
+          "sim": 0.7451,
+          "cat": "type_06",
+          "correct": false
+        },
+        {
+          "file": "image_06757.jpg",
+          "sim": 0.7405,
+          "cat": "type_06",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_08180.jpg",
+      "category": "type_08",
+      "precision_at_k": 0.4,
+      "top_results": [
+        {
+          "file": "image_08175.jpg",
+          "sim": 0.7979,
+          "cat": "type_08",
+          "correct": true
+        },
+        {
+          "file": "image_01960.jpg",
+          "sim": 0.7799,
+          "cat": "type_01",
+          "correct": false
+        },
+        {
+          "file": "image_06748.jpg",
+          "sim": 0.7533,
+          "cat": "type_06",
+          "correct": false
+        },
+        {
+          "file": "image_04871.jpg",
+          "sim": 0.7469,
+          "cat": "type_04",
+          "correct": false
+        },
+        {
+          "file": "image_08181.jpg",
+          "sim": 0.735,
+          "cat": "type_08",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "query": "image_08181.jpg",
+      "category": "type_08",
+      "precision_at_k": 0.0,
+      "top_results": [
+        {
+          "file": "image_06941.jpg",
+          "sim": 0.7581,
+          "cat": "type_06",
+          "correct": false
+        },
+        {
+          "file": "image_05931.jpg",
+          "sim": 0.7535,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_04757.jpg",
+          "sim": 0.7496,
+          "cat": "type_04",
+          "correct": false
+        },
+        {
+          "file": "image_01696.jpg",
+          "sim": 0.7494,
+          "cat": "type_01",
+          "correct": false
+        },
+        {
+          "file": "image_02565.jpg",
+          "sim": 0.7395,
+          "cat": "type_02",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_08183.jpg",
+      "category": "type_08",
+      "precision_at_k": 0.0,
+      "top_results": [
+        {
+          "file": "image_04568.jpg",
+          "sim": 0.7851,
+          "cat": "type_04",
+          "correct": false
+        },
+        {
+          "file": "image_02086.jpg",
+          "sim": 0.7683,
+          "cat": "type_02",
+          "correct": false
+        },
+        {
+          "file": "image_05332.jpg",
+          "sim": 0.7547,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_05110.jpg",
+          "sim": 0.7543,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_01464.jpg",
+          "sim": 0.7519,
+          "cat": "type_01",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_08184.jpg",
+      "category": "type_08",
+      "precision_at_k": 0.2,
+      "top_results": [
+        {
+          "file": "image_00910.jpg",
+          "sim": 0.8008,
+          "cat": "type_00",
+          "correct": false
+        },
+        {
+          "file": "image_08187.jpg",
+          "sim": 0.7797,
+          "cat": "type_08",
+          "correct": true
+        },
+        {
+          "file": "image_06226.jpg",
+          "sim": 0.7513,
+          "cat": "type_06",
+          "correct": false
+        },
+        {
+          "file": "image_06210.jpg",
+          "sim": 0.7482,
+          "cat": "type_06",
+          "correct": false
+        },
+        {
+          "file": "image_02578.jpg",
+          "sim": 0.7442,
+          "cat": "type_02",
+          "correct": false
+        }
+      ]
+    },
+    {
+      "query": "image_08187.jpg",
+      "category": "type_08",
+      "precision_at_k": 0.2,
+      "top_results": [
+        {
+          "file": "image_05970.jpg",
+          "sim": 0.7809,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_08184.jpg",
+          "sim": 0.7797,
+          "cat": "type_08",
+          "correct": true
+        },
+        {
+          "file": "image_00910.jpg",
+          "sim": 0.7625,
+          "cat": "type_00",
+          "correct": false
+        },
+        {
+          "file": "image_05966.jpg",
+          "sim": 0.7576,
+          "cat": "type_05",
+          "correct": false
+        },
+        {
+          "file": "image_05915.jpg",
+          "sim": 0.754,
+          "cat": "type_05",
+          "correct": false
+        }
+      ]
+    }
+  ]
+}

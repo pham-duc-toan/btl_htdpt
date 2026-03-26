@@ -1,3 +1,25 @@
+# Quick Start
+
+```bash
+pip install -r requirements.txt
+python build_database.py --rebuild
+streamlit run app.py
+```
+
+Đánh giá nhanh:
+
+```bash
+python evaluate.py --k 5 --limit-per-category 10
+```
+
+Tìm kiếm bằng dòng lệnh:
+
+```bash
+python search_cli.py dataset/query/query.jpg --top-k 5 --method weighted
+```
+
+---
+
 # 🌸 Hệ thống CSDL Lưu trữ và Tìm kiếm Ảnh Bông Hoa
 
 ## Mô tả

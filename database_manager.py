@@ -1,41 +1,42 @@
-"""
-Module quản lý CSDL siêu dữ liệu ảnh bông hoa sử dụng SQLite.
 
-Cơ sở dữ liệu lưu trữ:
-- Thông tin ảnh (tên file, đường dẫn, kích thước, ngày thêm)
-- Vector đặc trưng (dạng BLOB nhị phân)
-- Từng loại đặc trưng riêng biệt để hỗ trợ tìm kiếm theo từng khía cạnh
-"""
+"""Quản lý SQLite cho ảnh hoa và vector đặc trưng."""
+
+from __future__ import annotations
 
 import sqlite3
+from typing import Any
+
 import numpy as np
-import os
-from datetime import datetime
+
+from config import DB_PATH, ensure_directories
+
+FEATURE_COLUMNS = [
+    "color_histogram",
+    "dominant_colors",
+    "color_moments",
+    "hu_moments",
+    "edge_histogram",
+    "lbp_texture",
+    "spatial_layout",
+    "gabor_texture",
+    "glcm_texture",
+    "radial_color",
+    "combined_vector",
+]
 
 
-DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                       'database', 'flower_db.sqlite')
-
-
-def get_connection():
-    """Tạo kết nối đến CSDL SQLite."""
-    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
+def get_connection() -> sqlite3.Connection:
+    ensure_directories()
     conn = sqlite3.connect(DB_PATH)
     conn.execute("PRAGMA journal_mode=WAL")
     return conn
 
 
-def init_database():
-    """
-    Khởi tạo cấu trúc CSDL.
-    
-    Bảng flowers: Lưu thông tin cơ bản của ảnh
-    Bảng features: Lưu vector đặc trưng dạng BLOB
-    """
+def init_database() -> None:
     conn = get_connection()
-    cursor = conn.cursor()
-    
-    cursor.executescript("""
+    cur = conn.cursor()
+    cur.executescript(
+        """
         CREATE TABLE IF NOT EXISTS flowers (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             filename TEXT NOT NULL UNIQUE,
@@ -43,204 +44,175 @@ def init_database():
             width INTEGER,
             height INTEGER,
             file_size_kb REAL,
-            date_added TEXT DEFAULT (datetime('now','localtime')),
-            category TEXT DEFAULT 'unknown'
+            category TEXT DEFAULT 'unknown',
+            flower_area_ratio REAL DEFAULT 0,
+            center_x REAL DEFAULT 0,
+            center_y REAL DEFAULT 0,
+            bbox_x INTEGER DEFAULT 0,
+            bbox_y INTEGER DEFAULT 0,
+            bbox_w INTEGER DEFAULT 0,
+            bbox_h INTEGER DEFAULT 0,
+            date_added TEXT DEFAULT (datetime('now','localtime'))
         );
-        
+
         CREATE TABLE IF NOT EXISTS features (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            flower_id INTEGER NOT NULL UNIQUE,
+            flower_id INTEGER PRIMARY KEY,
             color_histogram BLOB,
             dominant_colors BLOB,
-            hu_moments BLOB,
-            lbp_texture BLOB,
-            edge_histogram BLOB,
             color_moments BLOB,
+            hu_moments BLOB,
+            edge_histogram BLOB,
+            lbp_texture BLOB,
+            spatial_layout BLOB,
+            gabor_texture BLOB,
+            glcm_texture BLOB,
+            radial_color BLOB,
             combined_vector BLOB,
             feature_dim INTEGER,
             FOREIGN KEY (flower_id) REFERENCES flowers(id) ON DELETE CASCADE
         );
-        
+
         CREATE INDEX IF NOT EXISTS idx_flowers_filename ON flowers(filename);
         CREATE INDEX IF NOT EXISTS idx_flowers_category ON flowers(category);
-        CREATE INDEX IF NOT EXISTS idx_features_flower_id ON features(flower_id);
-    """)
-    
+        """
+    )
     conn.commit()
     conn.close()
-    print("[DB] Khởi tạo CSDL thành công tại:", DB_PATH)
 
 
-def _numpy_to_blob(arr):
-    """Chuyển numpy array thành bytes để lưu vào BLOB."""
-    return arr.astype(np.float32).tobytes()
+def _numpy_to_blob(arr: np.ndarray | None) -> bytes | None:
+    if arr is None:
+        return None
+    return np.asarray(arr, dtype=np.float32).tobytes()
 
 
-def _blob_to_numpy(blob):
-    """Chuyển BLOB bytes thành numpy array."""
+def _blob_to_numpy(blob: bytes | None) -> np.ndarray | None:
     if blob is None:
         return None
     return np.frombuffer(blob, dtype=np.float32)
 
 
-def insert_flower(filename, filepath, width, height, file_size_kb,
-                  features_dict, category='unknown'):
-    """
-    Chèn ảnh hoa mới vào CSDL cùng vector đặc trưng.
-    
-    Parameters:
-        filename: Tên file ảnh
-        filepath: Đường dẫn đầy đủ
-        width, height: Kích thước ảnh
-        file_size_kb: Kích thước file (KB)
-        features_dict: Dict chứa các đặc trưng từ feature_extraction
-        category: Loại hoa (nếu biết)
-    """
+def clear_database() -> None:
     conn = get_connection()
-    cursor = conn.cursor()
-    
+    cur = conn.cursor()
+    cur.execute("DELETE FROM features")
+    cur.execute("DELETE FROM flowers")
+    conn.commit()
+    conn.close()
+
+
+def insert_flower(filename: str, filepath: str, width: int, height: int, file_size_kb: float,
+                  features_dict: dict[str, Any], category: str = "unknown") -> int:
+    """Thêm hoặc cập nhật 1 ảnh vào DB."""
+    conn = get_connection()
+    cur = conn.cursor()
+    bbox = features_dict.get("bbox", (0, 0, 0, 0))
+    spatial = features_dict.get("spatial_layout", np.zeros(14, dtype=np.float32))
+    flower_area_ratio = float(spatial[0]) if len(spatial) > 0 else 0.0
+    cx, cy = features_dict.get("center", (0.0, 0.0))
+
     try:
-        cursor.execute("""
-            INSERT OR IGNORE INTO flowers (filename, filepath, width, height,
-                                           file_size_kb, category)
-            VALUES (?, ?, ?, ?, ?, ?)
-        """, (filename, filepath, width, height, file_size_kb, category))
-        
-        flower_id = cursor.lastrowid
+        cur.execute(
+            """
+            INSERT OR IGNORE INTO flowers (
+                filename, filepath, width, height, file_size_kb, category,
+                flower_area_ratio, center_x, center_y, bbox_x, bbox_y, bbox_w, bbox_h
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (filename, filepath, width, height, file_size_kb, category,
+             flower_area_ratio, cx, cy, bbox[0], bbox[1], bbox[2], bbox[3]),
+        )
+        flower_id = cur.lastrowid
         if flower_id == 0:
-            # File đã tồn tại, lấy id
-            cursor.execute("SELECT id FROM flowers WHERE filename = ?",
-                          (filename,))
-            flower_id = cursor.fetchone()[0]
-            # Cập nhật features
-            cursor.execute("DELETE FROM features WHERE flower_id = ?",
-                          (flower_id,))
-        
-        combined = features_dict['combined']
-        cursor.execute("""
-            INSERT INTO features (flower_id, color_histogram, dominant_colors,
-                                  hu_moments, lbp_texture, edge_histogram,
-                                  color_moments, combined_vector, feature_dim)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-        """, (
-            flower_id,
-            _numpy_to_blob(features_dict['color_histogram']),
-            _numpy_to_blob(features_dict['dominant_colors']),
-            _numpy_to_blob(features_dict['hu_moments']),
-            _numpy_to_blob(features_dict['lbp_texture']),
-            _numpy_to_blob(features_dict['edge_histogram']),
-            _numpy_to_blob(features_dict['color_moments']),
-            _numpy_to_blob(combined),
-            len(combined)
-        ))
-        
+            cur.execute("SELECT id FROM flowers WHERE filename = ?", (filename,))
+            flower_id = cur.fetchone()[0]
+            cur.execute(
+                """
+                UPDATE flowers
+                SET filepath=?, width=?, height=?, file_size_kb=?, category=?, flower_area_ratio=?,
+                    center_x=?, center_y=?, bbox_x=?, bbox_y=?, bbox_w=?, bbox_h=?
+                WHERE id=?
+                """,
+                (filepath, width, height, file_size_kb, category, flower_area_ratio,
+                 cx, cy, bbox[0], bbox[1], bbox[2], bbox[3], flower_id),
+            )
+            cur.execute("DELETE FROM features WHERE flower_id = ?", (flower_id,))
+
+        combined = features_dict["combined"]
+        cur.execute(
+            """
+            INSERT INTO features (
+                flower_id, color_histogram, dominant_colors, color_moments,
+                hu_moments, edge_histogram, lbp_texture, spatial_layout,
+                gabor_texture, glcm_texture, radial_color,
+                combined_vector, feature_dim
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                flower_id,
+                _numpy_to_blob(features_dict["color_histogram"]),
+                _numpy_to_blob(features_dict["dominant_colors"]),
+                _numpy_to_blob(features_dict["color_moments"]),
+                _numpy_to_blob(features_dict["hu_moments"]),
+                _numpy_to_blob(features_dict["edge_histogram"]),
+                _numpy_to_blob(features_dict["lbp_texture"]),
+                _numpy_to_blob(features_dict["spatial_layout"]),
+                _numpy_to_blob(features_dict["gabor_texture"]),
+                _numpy_to_blob(features_dict["glcm_texture"]),
+                _numpy_to_blob(features_dict["radial_color"]),
+                _numpy_to_blob(combined),
+                int(len(combined)),
+            ),
+        )
         conn.commit()
-        return flower_id
-        
-    except Exception as e:
+        return int(flower_id)
+    except Exception:
         conn.rollback()
-        raise e
+        raise
     finally:
         conn.close()
 
 
-def get_all_features(feature_type='combined_vector'):
-    """
-    Lấy toàn bộ vector đặc trưng từ CSDL.
-    
-    Returns:
-        list of (flower_id, filename, filepath, feature_vector)
-    """
+def get_all_features(feature_type: str = "combined_vector") -> list[tuple[int, str, str, np.ndarray | None]]:
+    if feature_type not in FEATURE_COLUMNS:
+        raise ValueError(f"feature_type không hợp lệ: {feature_type}")
     conn = get_connection()
-    cursor = conn.cursor()
-    
-    cursor.execute(f"""
+    cur = conn.cursor()
+    cur.execute(
+        f"""
         SELECT f.flower_id, fl.filename, fl.filepath, f.{feature_type}
         FROM features f
         JOIN flowers fl ON f.flower_id = fl.id
-    """)
-    
-    results = []
-    for row in cursor.fetchall():
-        flower_id, filename, filepath, blob = row
-        vector = _blob_to_numpy(blob)
-        results.append((flower_id, filename, filepath, vector))
-    
-    conn.close()
-    return results
-
-
-def get_flower_info(flower_id):
-    """Lấy thông tin chi tiết của một ảnh hoa."""
-    conn = get_connection()
-    cursor = conn.cursor()
-    cursor.execute("SELECT * FROM flowers WHERE id = ?", (flower_id,))
-    row = cursor.fetchone()
-    conn.close()
-    
-    if row:
-        return {
-            'id': row[0],
-            'filename': row[1],
-            'filepath': row[2],
-            'width': row[3],
-            'height': row[4],
-            'file_size_kb': row[5],
-            'date_added': row[6],
-            'category': row[7]
-        }
-    return None
-
-
-def get_feature_by_flower_id(flower_id):
-    """Lấy toàn bộ đặc trưng của một ảnh theo flower_id."""
-    conn = get_connection()
-    cursor = conn.cursor()
-    cursor.execute("SELECT * FROM features WHERE flower_id = ?", (flower_id,))
-    row = cursor.fetchone()
-    conn.close()
-    
-    if row:
-        return {
-            'flower_id': row[1],
-            'color_histogram': _blob_to_numpy(row[2]),
-            'dominant_colors': _blob_to_numpy(row[3]),
-            'hu_moments': _blob_to_numpy(row[4]),
-            'lbp_texture': _blob_to_numpy(row[5]),
-            'edge_histogram': _blob_to_numpy(row[6]),
-            'color_moments': _blob_to_numpy(row[7]),
-            'combined_vector': _blob_to_numpy(row[8]),
-            'feature_dim': row[9]
-        }
-    return None
-
-
-def get_total_count():
-    """Đếm tổng số ảnh trong CSDL."""
-    conn = get_connection()
-    cursor = conn.cursor()
-    cursor.execute("SELECT COUNT(*) FROM flowers")
-    count = cursor.fetchone()[0]
-    conn.close()
-    return count
-
-
-def search_by_category(category):
-    """Tìm ảnh theo loại hoa."""
-    conn = get_connection()
-    cursor = conn.cursor()
-    cursor.execute("SELECT * FROM flowers WHERE category = ?", (category,))
-    rows = cursor.fetchall()
+        """
+    )
+    rows = [(fid, fn, fp, _blob_to_numpy(blob)) for fid, fn, fp, blob in cur.fetchall()]
     conn.close()
     return rows
 
 
-def clear_database():
-    """Xóa toàn bộ dữ liệu trong CSDL."""
+def get_flower_info(flower_id: int) -> dict | None:
     conn = get_connection()
-    cursor = conn.cursor()
-    cursor.execute("DELETE FROM features")
-    cursor.execute("DELETE FROM flowers")
-    conn.commit()
+    conn.row_factory = sqlite3.Row
+    cur = conn.cursor()
+    cur.execute("SELECT * FROM flowers WHERE id = ?", (flower_id,))
+    row = cur.fetchone()
     conn.close()
-    print("[DB] Đã xóa toàn bộ dữ liệu.")
+    return dict(row) if row else None
+
+
+def get_total_count() -> int:
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("SELECT COUNT(*) FROM flowers")
+    count = int(cur.fetchone()[0])
+    conn.close()
+    return count
+
+
+def get_category_distribution() -> dict[str, int]:
+    conn = get_connection()
+    cur = conn.cursor()
+    cur.execute("SELECT category, COUNT(*) FROM flowers GROUP BY category ORDER BY COUNT(*) DESC")
+    rows = cur.fetchall()
+    conn.close()
+    return {str(category): int(count) for category, count in rows}

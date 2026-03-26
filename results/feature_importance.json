@@ -1,0 +1,16 @@
+{
+  "k": 5,
+  "num_queries": 45,
+  "feature_importance_precision": {
+    "color_histogram": 0.3778,
+    "radial_color": 0.3778,
+    "color_moments": 0.2978,
+    "lbp_texture": 0.2711,
+    "dominant_colors": 0.24,
+    "glcm_texture": 0.1467,
+    "spatial_layout": 0.1289,
+    "edge_histogram": 0.1156,
+    "gabor_texture": 0.1156,
+    "hu_moments": 0.1067
+  }
+}
